@@ -51,7 +51,8 @@ Describe '<Name>' -ForEach $commands {
         }
         [regex]::Matches([System.IO.File]::ReadAllText($Path), '(?m)^    \.PARAMETER (\S+)').ForEach({ $_.Groups[1].Value }) | Where-Object { $_ -notin $own.Name } | Should -BeNullOrEmpty
     }
-    It 'has examples that parse and use real parameters' {
+    # Get-Help in Windows PowerShell returns only the first line of an example as code.
+    It 'has examples that parse and use real parameters' -Skip:($PSVersionTable.PSEdition -eq 'Desktop') {
         foreach ($example in $help.examples.example) {
             $errors = $null; $tokens = $null
             $ast = [System.Management.Automation.Language.Parser]::ParseInput($example.code, [ref]$tokens, [ref]$errors)

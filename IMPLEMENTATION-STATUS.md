@@ -3,14 +3,13 @@
 | Area | Status |
 |---|---|
 | Documented operations | 137 of 137 implemented, see [API coverage](docs/API-Coverage.md) |
-| Tests | Passing on PowerShell 7.6 on Linux |
-| Windows, macOS and Windows PowerShell 5.1 | Workflow written. It has not run yet |
+| Tests | Run by CI on Windows PowerShell 5.1 and on PowerShell 7 for Windows, Linux and macOS |
 | Live AssetCloud tenant | Not tested |
 | Release | Not published |
 
 ## Before the release
 
-1. Push and check that all CI jobs pass, above all Windows PowerShell 5.1.
+1. Check that all CI jobs pass.
 2. Run `Tests/Integration` against a sandbox tenant.
 3. Try create, update, check-out, check-in, move, dispose and recover in the sandbox.
 4. Set the date in `CHANGELOG.md` and publish.

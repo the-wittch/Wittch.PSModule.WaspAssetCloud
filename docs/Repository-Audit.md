@@ -39,6 +39,6 @@ Reviewed at commit `c255185`: 13 commands, 12 private functions, one CI job, no 
 | # | Severity | Finding | Impact | Remedy | Status |
 |---|---|---|---|---|---|
 | P1 | High | No automated tests | Errors such as A1 went unnoticed | Unit and contract tests | Fixed |
-| P2 | Medium | CI ran only on Ubuntu, and only checked import | Windows PowerShell 5.1 was never tested | Four platforms, analyzer, coverage | Added, first run pending |
+| P2 | Medium | CI ran only on Ubuntu, and only checked import | Windows PowerShell 5.1 was never tested | Four platforms, analyzer, coverage | Fixed |
 | P3 | Low | Help links were not valid `.LINK` addresses | `Get-Help -Online` did not work | Links go to the Wasp page | Fixed |
 | P4 | Low | No changelog, security policy or contribution guide | | Added | Fixed |
