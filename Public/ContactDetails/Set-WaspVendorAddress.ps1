@@ -1,0 +1,122 @@
+function Set-WaspVendorAddress {
+    <#
+    .SYNOPSIS
+        Creates or updates vendor addresses.
+    .DESCRIPTION
+        Calls POST public-api/addresses/supplier/save.
+
+        The address type must already exist; create new types in the AssetCloud web interface.
+
+        Needs the Edit Supplier permission in AssetCloud.
+    .PARAMETER InputObject
+        Records from the pipeline: CSV rows, hashtables or objects whose property names match the
+        parameters below. Explicit parameters override them.
+    .PARAMETER VendorNumber
+        The Vendor Number associated with the address. Required, here or in the input object.
+    .PARAMETER AddressLine1
+        The first line of the address.
+    .PARAMETER AddressLine2
+        The second line of the address.
+    .PARAMETER AddressLine3
+        The third line of the address.
+    .PARAMETER AddressLine4
+        The fourth line of the address.
+    .PARAMETER AddressCity
+        The city name of the address.
+    .PARAMETER AddressStateProvince
+        The state or province name of the address.
+    .PARAMETER AddressCountry
+        The country name of the address.
+    .PARAMETER AddressPostalCode
+        The zip/postal code.
+    .PARAMETER AddressTypeName
+        The type of address, these are form unique. Meaning that a customer address type does not
+        apply to employees. Required, here or in the input object.
+    .PARAMETER ContactPhone
+        The phone number at this address. This is used only for Orders.
+    .PARAMETER ContactEmail
+        The email address. This is used only for Orders.
+    .PARAMETER IncludeEmpty
+        Send blank input properties as null, which clears the value. By default blank properties are
+        left out.
+    .PARAMETER BatchSize
+        Records per request (1-500, the documented maximum). Defaults to the configured BatchSize.
+    .PARAMETER ThrowOnError
+        Stop with a terminating error at the first failure instead of writing non-terminating
+        errors.
+    .PARAMETER Raw
+        Return the unmodified API response instead of one result per record.
+    .EXAMPLE
+        Set-WaspVendorAddress -VendorNumber 'EXAMPLE-01' -AddressTypeName 'Business' -AddressLine1 '1 Example Street' -AddressCity 'Springfield' -WhatIf
+
+        Previews saving one address.
+    .INPUTS
+        Objects with matching property names.
+    .OUTPUTS
+        Wasp.OperationResult, one per record.
+    .LINK
+        https://www.waspassetcloud.com/Help/Details?apiId=POST-public-api-addresses-supplier-save
+    #>
+    [System.Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSReviewUnusedParameter', '', Justification = 'Read through $PSBoundParameters.')]
+    [CmdletBinding(SupportsShouldProcess, ConfirmImpact = 'Medium')]
+    [OutputType('Wasp.OperationResult')]
+    param(
+        [Parameter(ValueFromPipeline)]
+        [object]$InputObject,
+
+        [string]$VendorNumber,
+
+        [string]$AddressLine1,
+
+        [string]$AddressLine2,
+
+        [string]$AddressLine3,
+
+        [string]$AddressLine4,
+
+        [string]$AddressCity,
+
+        [string]$AddressStateProvince,
+
+        [string]$AddressCountry,
+
+        [string]$AddressPostalCode,
+
+        [string]$AddressTypeName,
+
+        [string]$ContactPhone,
+
+        [string]$ContactEmail,
+
+        [switch]$IncludeEmpty,
+
+        [ValidateRange(1, 500)]
+        [int]$BatchSize,
+
+        [switch]$ThrowOnError,
+
+        [switch]$Raw
+    )
+
+    begin {
+        $batch = New-WaspBatch
+    }
+
+    process {
+        try {
+            $record = ConvertTo-WaspRecord -Model 'SaveVendorAddressRequest' -InputObject $InputObject -Parameter $PSBoundParameters -Required 'VendorNumber', 'AddressTypeName' -IncludeEmpty:$IncludeEmpty -WarnedColumn $batch.WarnedColumn
+        }
+        catch {
+            Write-WaspInputError -ErrorRecord $_ -InputObject $InputObject -ThrowOnError:$ThrowOnError
+            return
+        }
+
+        if ($PSCmdlet.ShouldProcess($record['VendorNumber'], 'Save vendor address')) {
+            Add-WaspBatchRecord -Batch $batch -Name $record['VendorNumber'] -Body $record
+        }
+    }
+
+    end {
+        Invoke-WaspBatch -Endpoint 'public-api/addresses/supplier/save' -Batch $batch -Parameter $PSBoundParameters
+    }
+}

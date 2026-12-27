@@ -1,0 +1,11 @@
+name: Feature request
+description: Suggest a change
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: { label: What are you trying to do? }
+    validations: { required: true }
+  - type: input
+    id: endpoint
+    attributes: { label: Link to the Wasp API page, if there is one }

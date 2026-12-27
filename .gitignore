@@ -1,5 +1,10 @@
-# Local / generated
+# Credentials
 *.secure
+credential.json
+
+# Build and test output
+out/
+test-results/
 
 # Editor / OS
 .DS_Store

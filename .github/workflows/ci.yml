@@ -2,62 +2,90 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main, master, "release/**"]
   pull_request:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PESTER_VERSION: 5.7.1
+  ANALYZER_VERSION: 1.25.0
+
 jobs:
-  module:
-    runs-on: ubuntu-latest
+  test:
+    name: Test (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: PowerShell 7 on Ubuntu, os: ubuntu-latest, edition: Core }
+          - { name: PowerShell 7 on Windows, os: windows-latest, edition: Core }
+          - { name: PowerShell 7 on macOS, os: macos-latest, edition: Core }
+          - { name: Windows PowerShell 5.1, os: windows-latest, edition: Desktop }
     steps:
-      - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Validate PowerShell syntax
+      - name: Run tests (PowerShell 7)
+        if: matrix.edition == 'Core'
         shell: pwsh
         run: |
-          $failed = $false
-          Get-ChildItem -Path . -Recurse -File -Include *.ps1,*.psm1,*.psd1 |
-            Where-Object { $_.FullName -notmatch '[\\/]\.git[\\/]' } |
-            ForEach-Object {
-              $tokens = $null
-              $errors = $null
-              [void][System.Management.Automation.Language.Parser]::ParseFile($_.FullName, [ref]$tokens, [ref]$errors)
-              foreach ($err in $errors) {
-                Write-Host "::error file=$($_.FullName),line=$($err.Extent.StartLineNumber)::$($err.Message)"
-                $failed = $true
-              }
-            }
-          if ($failed) { exit 1 }
+          Install-Module Pester -RequiredVersion $env:PESTER_VERSION -Scope CurrentUser -Force -SkipPublisherCheck
+          ./Tools/Invoke-Tests.ps1 -Coverage -OutputPath test-results
 
-      - name: Import module and validate manifest
+      - name: Run tests (Windows PowerShell 5.1)
+        if: matrix.edition == 'Desktop'
+        shell: powershell
+        run: |
+          [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+          Install-PackageProvider NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force | Out-Null
+          Install-Module Pester -RequiredVersion $env:PESTER_VERSION -Scope CurrentUser -Force -SkipPublisherCheck
+          if ($PSVersionTable.PSEdition -ne 'Desktop') { throw 'This job must run in Windows PowerShell.' }
+          ./Tools/Invoke-Tests.ps1 -OutputPath test-results
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: test-results-${{ matrix.os }}-${{ matrix.edition }}
+          path: test-results
+          if-no-files-found: ignore
+
+  quality:
+    name: Analyzer, API coverage and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install tools
         shell: pwsh
         run: |
-          $manifest = Join-Path $PWD 'Wittch.PSModule.WaspAssetCloud.psd1'
-          Test-ModuleManifest -Path $manifest -ErrorAction Stop | Out-Null
-          Import-Module $manifest -Force -ErrorAction Stop
-          $commands = @(
-            'Set-WaspConfig'
-            'Get-WaspConfig'
-            'Remove-WaspConfig'
-            'Get-WaspAssetByTag'
-            'Invoke-WaspAssetInfoSearch'
-            'Invoke-WaspAdvancedAssetInfoSearch'
-            'Get-WaspAssetCheckoutStatus'
-            'Get-WaspEmployeeCheckoutStatus'
-            'Get-WaspCustomerCheckoutStatus'
-            'Find-WaspAssetType'
-            'Find-WaspSite'
-            'Invoke-WaspAssetCheckOut'
-            'Invoke-WaspAssetCheckIn'
-          )
-          foreach ($name in $commands) {
-            if (-not (Get-Command $name -Module Wittch.PSModule.WaspAssetCloud -ErrorAction SilentlyContinue)) {
-              throw "Exported command not found after import: $name"
-            }
-          }
-          $cfg = Get-WaspConfig
-          if (-not $cfg.BaseUrl) { throw 'Get-WaspConfig returned no BaseUrl from default settings.' }
-          Write-Host "Module imported; exported commands present. Default BaseUrl=$($cfg.BaseUrl)"
+          Install-Module Pester -RequiredVersion $env:PESTER_VERSION -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -RequiredVersion $env:ANALYZER_VERSION -Scope CurrentUser -Force
+
+      - name: Analyze
+        shell: pwsh
+        run: ./Tools/Invoke-Analyzer.ps1
+
+      - name: Check API coverage and generated docs
+        shell: pwsh
+        run: ./Tools/Update-Documentation.ps1 -Check
+
+      - name: Build package
+        shell: pwsh
+        run: ./Tools/Build-Package.ps1
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: package
+          path: out/*.zip

@@ -1,0 +1,2796 @@
+{
+ "AssetInfo": {
+  "RowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AssetId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetClassId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AssetTypeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetTypeDescription": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "DepartmentCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DepartmentName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SiteDescription": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "LocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "GroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "IsGroup": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "TransactAsWhole": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AuditAsWhole": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "SupplierNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierContactEmail": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "SupplierContactName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "SupplierEmail": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "SupplierName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "SupplierWebsite": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "AssetSerialNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ConditionDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetModelName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CategoryDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CheckoutLength": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "CheckoutLeadTime": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AssetIsCheckedOut": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "AssetShouldDepreciate": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AssetSalvageValue": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "AssetDepreciatedValue": {
+   "Type": "decimal",
+   "ReadOnly": true
+  },
+  "BookValue": {
+   "Type": "decimal",
+   "ReadOnly": true
+  },
+  "AssetDepreciationBeginDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "AssetDefaultCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "AssetAssignee": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetAssigneeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetRecordStatus": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "NewDefaultAttachment": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "AssetTransQuantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "OwnerName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "OwnerNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OwnerFirstName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "OwnerLastName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "WarrantyProvider": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "WarrantyBeginDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "WarrantyEndDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "AssetPdPoNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetPdPurchaseDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "AssetPdCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "Latitude": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "Longitude": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "Altitude": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "TimeUTC": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "Accuracy": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": false
+  },
+  "AssetDueDate": {
+   "Type": "date",
+   "ReadOnly": true
+  },
+  "AssetCreatedDate": {
+   "Type": "date",
+   "ReadOnly": true
+  },
+  "AssetLastUpdatedDate": {
+   "Type": "date",
+   "ReadOnly": true
+  }
+ },
+ "InventoriedAssetInfo": {
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetRecordStatus": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "RowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AssetTypeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetTypeDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetClass": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "DepreciationClassName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CategoryDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetTypeModelNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetTypeCheckOutDuration": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AssetTypeLeadTime": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AssetTypeAutoFillData": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AssetDefaultCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "AssetTypeRecordStatus": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AssetCount": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": false
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "NewDefaultAttachment": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "IsGroup": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "TransactAsWhole": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AuditAsWhole": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AssetTypeCreatedDate": {
+   "Type": "date",
+   "ReadOnly": true
+  },
+  "AssetTypeLastUpdatedDate": {
+   "Type": "date",
+   "ReadOnly": true
+  },
+  "CreatedByUserFirstName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "CreatedByUserLastName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "LastUpdatedByUserFirstName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "LastUpdatedByUserLastName": {
+   "Type": "string",
+   "ReadOnly": true
+  }
+ },
+ "AssetTypeInfo": {
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "RowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AssetTypeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetTypeDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetClass": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "DepreciationClassName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CategoryDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetTypeModelNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetTypeCheckOutDuration": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AssetTypeLeadTime": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AssetTypeAutoFillData": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AssetDefaultCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "AssetTypeRecordStatus": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AssetCount": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": false
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "NewDefaultAttachment": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "IsGroup": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "TransactAsWhole": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AuditAsWhole": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AssetTypeCreatedDate": {
+   "Type": "date",
+   "ReadOnly": true
+  },
+  "AssetTypeLastUpdatedDate": {
+   "Type": "date",
+   "ReadOnly": true
+  },
+  "CreatedByUserFirstName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "CreatedByUserLastName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "LastUpdatedByUserFirstName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "LastUpdatedByUserLastName": {
+   "Type": "string",
+   "ReadOnly": true
+  }
+ },
+ "AssetPurchaseOrderInfo": {
+  "RowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "OrderId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "PurchaseOrderNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DescriptionText": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ReferenceNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DateStarted": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "DateDue": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "VendorNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OrderStatus": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OrderStatusReasonCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ShipMethod": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PayMethod": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ShippingCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "TaxCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "TotalCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "ShipToContact": {
+   "Type": "model:AddressInfo",
+   "ReadOnly": false
+  },
+  "VendorContact": {
+   "Type": "model:AddressInfo",
+   "ReadOnly": false
+  },
+  "PurchaseOrderLines": {
+   "Type": "model[]:AssetPurchaseOrderLineInfo",
+   "ReadOnly": false
+  },
+  "PurchaseOrderNotes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": false
+  },
+  "Quantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "LocationId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "SiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContainerId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "PurchaseDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "SupplierId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "SupplierName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PurchaseCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "Accrual": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "Outstanding": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "SupplierContact": {
+   "Type": "model:OrderContactModel",
+   "ReadOnly": false
+  },
+  "Supplier": {
+   "Type": "model:SupplierModel",
+   "ReadOnly": false
+  }
+ },
+ "PurchaseOrderStatusParameters": {
+  "PurchaseOrderNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OrderStatusCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OrderStatusReasonCode": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "AssetReceiveTransactionModel": {
+  "PurchaseOrderNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "RecordSource": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ReceiptDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "Notes": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ReceiveLines": {
+   "Type": "model[]:AssetReceiveInfoLineItemModel",
+   "ReadOnly": false
+  }
+ },
+ "SaveCustomerAddressRequest": {
+  "CustomerNo": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "PrimaryNumber": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "AddressLine1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCity": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressStateProvince": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCountry": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressPostalCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactPhone": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SaveEmployeeAddressRequest": {
+  "EmployeeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "PrimaryNumber": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "AddressLine1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCity": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressStateProvince": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCountry": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressPostalCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactPhone": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SaveManufacturerAddressRequest": {
+  "ManufacturerName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "AddressLine1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCity": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressStateProvince": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCountry": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressPostalCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactPhone": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SaveVendorAddressRequest": {
+  "VendorNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "PrimaryNumber": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "AddressLine1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCity": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressStateProvince": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCountry": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressPostalCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactPhone": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SaveCustomerPhoneRequest": {
+  "CustomerNo": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "PhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneExtension": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SaveEmployeePhoneRequest": {
+  "EmployeeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "PhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneExtension": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SaveManufacturerPhoneRequest": {
+  "ManufacturerName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "PhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneExtension": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SaveVendorPhoneRequest": {
+  "VendorNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "PhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneExtension": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "ContractModelHeaderInfo": {
+  "ContractNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Description": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Cost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "BeginDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "EndDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "IsSoftwareContract": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "LicenseCount": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "Notes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": false
+  },
+  "VendorNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": false
+  }
+ },
+ "CustomerModelInfo": {
+  "ImportRowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "CustomerNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerFirstName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerLastName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerDepartment": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerCompanyName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerWebsite": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerContactFirstName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerContactLastName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Addresses": {
+   "Type": "model[]:AddressInfo",
+   "ReadOnly": true
+  },
+  "CustomerContactCellNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerBusinessPhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerContactPhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerBusinessFaxNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerContactFaxNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerContactCell": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "CustomerBusinessPhone": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "CustomerContactPhone": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "CustomerBusinessFax": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "CustomerContactFax": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "CustomerNote": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerNotes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": true
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "CustomerName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "IsAutogeneratedCustomerNumber": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": true
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": true
+  },
+  "LastUpdated": {
+   "Type": "date",
+   "ReadOnly": true
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": true
+  }
+ },
+ "EmployeeModelInfo": {
+  "EmployeeMiddleName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "RowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "EmployeeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "EmployeeFirstName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "EmployeeLastName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "EmployeeTitle": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "EmployeeEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DepartmentCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManagerFullName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "EmployeeReportsTo": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Addresses": {
+   "Type": "model[]:AddressInfo",
+   "ReadOnly": true
+  },
+  "PhoneNumbers": {
+   "Type": "model[]:PhoneInfo",
+   "ReadOnly": true
+  },
+  "EmployeeNote": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "EmployeeNotes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": true
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  }
+ },
+ "VendorModelInfo": {
+  "ImportRowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "VendorNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorWebsite": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorContactName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorContactPhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorContactCellNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorContactFaxNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorPhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorFaxNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Addresses": {
+   "Type": "model[]:AddressInfo",
+   "ReadOnly": true
+  },
+  "ContactCell": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "ContactFax": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "ContactPhone": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "Phone": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "Fax": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "VendorNote": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorNotes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": true
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": true
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": true
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": true
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "LastUpdated": {
+   "Type": "date",
+   "ReadOnly": true
+  }
+ },
+ "ManufacturerModelInfo": {
+  "ImportRowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "ManufacturerName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerWebsite": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerContactName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Addresses": {
+   "Type": "model[]:AddressInfo",
+   "ReadOnly": true
+  },
+  "ManufacturerContactCellNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerPhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerContactPhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerFaxNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerContactFaxNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerContactCell": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "ManufacturerPhone": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "ManufacturerContactPhone": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "ManufacturerFax": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "ManufacturerContactFax": {
+   "Type": "model:PhoneInfo",
+   "ReadOnly": true
+  },
+  "ManufacturerNote": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ManufacturerNotes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": true
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": true
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": true
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": true
+  }
+ },
+ "DepartmentModelInfo": {
+  "RowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "DepartmentCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DepartmentName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DepartmentRecordStatus": {
+   "Type": "int",
+   "ReadOnly": true
+  }
+ },
+ "FundingModelHeaderInfo": {
+  "FundingName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Description": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FundingAmount": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "BeginDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "EndDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "Notes": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AllNotes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": true
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "AttachmentsToAdd": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentsToDelete": {
+   "Type": "string[]",
+   "ReadOnly": false
+  },
+  "AttachmentNames": {
+   "Type": "any",
+   "ReadOnly": false
+  }
+ },
+ "LocationModelInfo": {
+  "RowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "LocationId": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "SiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ZoneName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "LocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "UsageTypeName": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "LocationSaleable": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "DefaultLocation": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "LocationRecordStatus": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "LocationNotes": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AllLocationNotes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": true
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "LocationSequence": {
+   "Type": "decimal",
+   "ReadOnly": true
+  },
+  "LocationWidth": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "LocationHeight": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "LocationDepth": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "DimensionUnit": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationVolume": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "LocationMaxWeight": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "WeightUnit": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationMaxVolume": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "VolumeUnit": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ParentLocation": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ChildrenLocations": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "LastUpdated": {
+   "Type": "date",
+   "ReadOnly": true
+  }
+ },
+ "SiteModelInfo": {
+  "RowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "SiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SiteDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationCount": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "SiteRecordStatus": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "SiteNotes": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AccessAllCatgories": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AllSiteNotes": {
+   "Type": "model[]:NoteInfo",
+   "ReadOnly": true
+  },
+  "CustomFields": {
+   "Type": "custom",
+   "ReadOnly": false
+  },
+  "AllowedCategories": {
+   "Type": "string[]",
+   "ReadOnly": true
+  },
+  "LastUpdated": {
+   "Type": "date",
+   "ReadOnly": true
+  }
+ },
+ "AssetMoveModel": {
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromSiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromLocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromGroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToSiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToLocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToGroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Quantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "RecordSource": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Note": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Condition": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "AssetCheckInModel": {
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromSiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromLocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromGroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToSiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToLocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToGroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "EmployeeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CheckInDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "Quantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "RecordSource": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Note": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Condition": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "AssetCheckOutModel": {
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromSiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromLocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "FromGroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToSiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToLocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ToGroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DueDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "CheckOutDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "VendorNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "CustomerNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "EmployeeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Quantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "RecordSource": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Note": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Condition": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "AssetsToDispose": {
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "GroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Quantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  }
+ },
+ "SaveOrderExtraFieldsRequestModel": {
+  "OrderNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "NewOrderNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OrderType": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AttachmentFileName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AttachmentData": {
+   "Type": "bytes",
+   "ReadOnly": false
+  },
+  "OrderLinesToUpdate": {
+   "Type": "model[]:OrderLineUpdateModelSDK",
+   "ReadOnly": false
+  },
+  "OrderPriority": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "OrderSourceText": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OrderReferenceNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OrderAltReference": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DateStarted": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "OrderDueDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "OrderDateCompleted": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "OrderSupplier": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "OrderDescriptionText": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Requestor": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "IsDropShip": {
+   "Type": "bool",
+   "ReadOnly": false
+  }
+ },
+ "QuantifiedRequestModelV2": {
+  "SpacialLocation": {
+   "Type": "model:SpacialLocationV2",
+   "ReadOnly": false
+  },
+  "AssetItemNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Trackby": {
+   "Type": "model:ItemIdentTrackby",
+   "ReadOnly": false
+  },
+  "TransTags": {
+   "Type": "model:TransactionalTags",
+   "ReadOnly": false
+  },
+  "Quantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "UnitCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "TransDateUtc": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "Other": {
+   "Type": "model:OptionalUserData",
+   "ReadOnly": false
+  }
+ },
+ "QuantifiedRequestModel": {
+  "AssetItemNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Trackby": {
+   "Type": "model:ItemIdentTrackby",
+   "ReadOnly": false
+  },
+  "TransTags": {
+   "Type": "model:TransactionalTags",
+   "ReadOnly": false
+  },
+  "SpacialLocation": {
+   "Type": "model:SpacialLocation",
+   "ReadOnly": false
+  },
+  "Quantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "UnitCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "TransDateUtc": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "Other": {
+   "Type": "model:OptionalUserData",
+   "ReadOnly": false
+  }
+ },
+ "AddressInfo": {
+  "AddressLine1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCity": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressStateProvince": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCountry": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressPostalCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactPhone": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "AssetPurchaseOrderLineInfo": {
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AssetPrice": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "LineItemDescription": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorSku": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "TaxCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "ShippingCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "TotalLineCost": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "GrandTotalLineCost": {
+   "Type": "decimal",
+   "ReadOnly": true
+  },
+  "QuantityRequested": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "QuantityComplete": {
+   "Type": "decimal",
+   "ReadOnly": true
+  }
+ },
+ "NoteInfo": {
+  "NoteText": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "NoteDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "UserLogon": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "OrderContactModel": {
+  "ContactId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "NameLast": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "NameFirst": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressLine4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCity": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressStateProvince": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCountry": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressPostalCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactPhone": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SupplierModel": {
+  "ImportRowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "SupplierId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "SupplierNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierWebsite": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierContactName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierContactEmail": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierRecordStatus": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "SupplierUserId": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SupplierRowVersion": {
+   "Type": "bytes",
+   "ReadOnly": false
+  },
+  "SupplierContactPhone": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCity": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressState": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Address1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressPostalCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Addresses": {
+   "Type": "model[]:AddressModel",
+   "ReadOnly": false
+  },
+  "ContactCell": {
+   "Type": "model:PhoneModel",
+   "ReadOnly": false
+  },
+  "ContactFax": {
+   "Type": "model:PhoneModel",
+   "ReadOnly": false
+  },
+  "ContactPhone": {
+   "Type": "model:PhoneModel",
+   "ReadOnly": false
+  },
+  "Phone": {
+   "Type": "model:PhoneModel",
+   "ReadOnly": false
+  },
+  "Fax": {
+   "Type": "model:PhoneModel",
+   "ReadOnly": false
+  },
+  "SupplierNotes": {
+   "Type": "model[]:NoteModel",
+   "ReadOnly": false
+  },
+  "CustomFields": {
+   "Type": "model[]:DcfValueModel",
+   "ReadOnly": false
+  },
+  "AttachmentIdsToAdd": {
+   "Type": "any",
+   "ReadOnly": false
+  },
+  "AttachmentIdsToDelete": {
+   "Type": "any",
+   "ReadOnly": false
+  },
+  "AttachmentNames": {
+   "Type": "model[]:AttachmentModel",
+   "ReadOnly": false
+  },
+  "IsAutogeneratedSupplierNumber": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "NewDefaultAttachmentId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "PayMethodId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "LastUpdated": {
+   "Type": "date",
+   "ReadOnly": true
+  }
+ },
+ "AssetReceiveInfoLineItemModel": {
+  "AssetTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "SiteName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Quantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  }
+ },
+ "OrderLineUpdateModelSDK": {
+  "ItemNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "RequestedQuantity": {
+   "Type": "decimal",
+   "ReadOnly": false
+  }
+ },
+ "SpacialLocationV2": {
+  "ParentContainerId": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "GroupTag": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Site": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationPrefix": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "Location": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AltLpnContainer": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "ItemIdentTrackby": {
+  "SerialNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Lot": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DateCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "ContainerId": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom5": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom6": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom7": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom8": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom9": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom10": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "TransactionalTags": {
+  "SerialOnRemove": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Customer": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Supplier": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Reference": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom5": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom6": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom7": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom8": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom9": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Custom10": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "OptionalUserData": {
+  "CustomerNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "EmployeeNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "VendorNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Comments": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "RecordNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "SpacialLocation": {
+  "Site": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "LocationPrefix": {
+   "Type": "string",
+   "ReadOnly": true
+  },
+  "Location": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AltLpnContainer": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "AddressModel": {
+  "AddressImportRowNumber": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AddressId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AddressTypeId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AddressAssociationId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "Address1": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Address2": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Address3": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "Address4": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCity": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressState": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressPostalCode": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressCountry": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressMailStop": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressTypeLangLabel": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AddressTypeFormId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AddressChangeType": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "HdnAddressTypeId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AddressRecordStatus": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AddressIsPrimary": {
+   "Type": "bool",
+   "ReadOnly": false
+  }
+ },
+ "PhoneModel": {
+  "PhoneImportRowNumber": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "PhoneId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "PhoneTypeId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "PhoneAssociationId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "PhoneNumber": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneExtension": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneTypeFormId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "PhoneTypeName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneTypeLangLabel": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "PhoneChangeType": {
+   "Type": "int",
+   "ReadOnly": false
+  }
+ },
+ "NoteModel": {
+  "NoteText": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "NoteDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "UserLogon": {
+   "Type": "string",
+   "ReadOnly": false
+  }
+ },
+ "DcfValueModel": {
+  "ImportRowNumber": {
+   "Type": "int",
+   "ReadOnly": true
+  },
+  "DcfId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "DcfLabel": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DcfValueAssociationId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "DcfTextValue": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "DcfNumberValue": {
+   "Type": "decimal",
+   "ReadOnly": false
+  },
+  "DcfDateValue": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "DcfValueRecordStatus": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AssetTypeIDFilter": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "mobileFormId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "BackOrForwardingDcfId": {
+   "Type": "int",
+   "ReadOnly": false
+  }
+ },
+ "AttachmentModel": {
+  "AttachmentData": {
+   "Type": "bytes",
+   "ReadOnly": false
+  },
+  "AttachmentId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "FormId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AssociationId": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AttachmentFileName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AttachmentDataType": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AttachmentGuid": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AttachmentDataSize": {
+   "Type": "int",
+   "ReadOnly": false
+  },
+  "AttachmentUploadedDate": {
+   "Type": "date",
+   "ReadOnly": false
+  },
+  "AttachmentUploadedBy": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "UserName": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AttachmentUriPath": {
+   "Type": "string",
+   "ReadOnly": false
+  },
+  "AttachmentIsDefault": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "AttachmentIsReadOnly": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "HasAttachment": {
+   "Type": "bool",
+   "ReadOnly": true
+  },
+  "AttachmentMobileDownload": {
+   "Type": "bool",
+   "ReadOnly": false
+  },
+  "ApplicationId": {
+   "Type": "int",
+   "ReadOnly": false
+  }
+ }
+}

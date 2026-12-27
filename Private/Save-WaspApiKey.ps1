@@ -1,37 +1,37 @@
-function Test-WaspWindowsPlatform {
-    if ($PSVersionTable.PSEdition -eq 'Desktop') {
-        return $true
-    }
-    if ($null -ne (Get-Variable -Name IsWindows -ErrorAction SilentlyContinue)) {
-        return [bool]$IsWindows
-    }
-    return [System.Environment]::OSVersion.Platform -eq [System.PlatformID]::Win32NT
-}
-
 function Save-WaspApiKey {
+    [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
-        [string]$ApiKey
+        [System.Security.SecureString]$ApiKey,
+
+        [Parameter(Mandatory)]
+        [uri]$BaseUri,
+
+        [string]$SecretVault,
+
+        [string]$SecretName
     )
 
-    # Strip accidental whitespace / wrapping quotes from paste
-    $apiKeyClean = $ApiKey.Trim() -replace '^["'']', '' -replace '["'']$', ''
-    if ([string]::IsNullOrWhiteSpace($apiKeyClean)) {
-        throw 'ApiKey cannot be empty.'
+    if ($SecretVault) {
+        Assert-WaspSecretManagement -SecretVault $SecretVault
+        Set-Secret -Vault $SecretVault -Name $SecretName -SecureStringSecret $ApiKey -ErrorAction Stop
+        return
     }
 
-    $keyFile = Join-Path (Get-WaspDataPath -Create) 'ApiKey.secure'
-
-    if (Test-WaspWindowsPlatform) {
-        $secureString = ConvertTo-SecureString -String $apiKeyClean -AsPlainText -Force
-        $encrypted = ConvertFrom-SecureString $secureString
-        Set-Content -LiteralPath $keyFile -Value $encrypted -Encoding UTF8
+    if (-not (Test-WaspWindowsPlatform)) {
+        throw 'Encrypted key files need Windows DPAPI, which is not available on this platform. Store the key in a vault with -SecretVault (Microsoft.PowerShell.SecretManagement), set the WASP_API_KEY environment variable, or use Connect-WaspAssetCloud for this session only.'
     }
-    else {
-        # DPAPI is Windows-only; store with restrictive permissions on Unix.
-        Set-Content -LiteralPath $keyFile -Value $apiKeyClean -Encoding UTF8
-        if (Get-Command -Name chmod -ErrorAction SilentlyContinue) {
-            & chmod 600 -- $keyFile
-        }
+
+    $payload = [ordered]@{
+        SchemaVersion = 2
+        Tenant        = $BaseUri.Authority.ToLowerInvariant()
+        ProtectedKey  = ConvertFrom-SecureString -SecureString $ApiKey
+    }
+    $root = Get-WaspDataPath -Create
+    Write-WaspFileAtomic -Path (Join-Path $root 'credential.json') -Content (ConvertTo-Json -InputObject ([pscustomobject]$payload))
+
+    $legacy = Join-Path $root 'ApiKey.secure'
+    if (Test-Path -LiteralPath $legacy) {
+        [System.IO.File]::Delete($legacy)
     }
 }

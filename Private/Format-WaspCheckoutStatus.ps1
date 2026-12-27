@@ -1,44 +1,36 @@
 function Format-WaspCheckoutStatus {
+    # 1.0 read EmployeeName, CustomerName and CheckOutDate, which the API does not return.
+    [CmdletBinding()]
     param(
-        [Parameter(Mandatory)]
-        $Response,
+        [Parameter(Mandatory, ValueFromPipeline)]
+        [object]$Item,
 
         [string]$RequestedId
     )
 
-    $dataList = Get-WaspResponseData -Response $Response
-    if (-not $dataList -or $dataList.Count -eq 0) {
-        return @()
-    }
+    process {
+        $name = $null
+        $number = $null
+        foreach ($type in @('Employee', 'Customer', 'Vendor')) {
+            if ($number -or $name) { break }
+            $number = $Item."${type}Number"
+            $parts = @(@($Item."${type}FirstName", $Item."${type}LastName") | Where-Object { $_ })
+            $name = if ($parts.Count -gt 0) { $parts -join ' ' } else { $Item."${type}Name" }
+        }
 
-    foreach ($item in $dataList) {
         [pscustomobject]@{
+            PSTypeName       = 'Wasp.CheckoutStatus'
             RequestedId      = $RequestedId
-            AssetTag         = $item.AssetTag
-            AssetDescription = $item.AssetDescription
-            Quantity         = $item.Quantity
-            SiteName         = $item.SiteName
-            LocationCode     = $item.LocationCode
-            AssigneeName     = $(
-                if ($item.EmployeeName) { $item.EmployeeName }
-                elseif ($item.CustomerName) { $item.CustomerName }
-                elseif ($item.OwnerName) { $item.OwnerName }
-                else { $null }
-            )
-            AssigneeNumber   = $(
-                if ($item.EmployeeNumber) { $item.EmployeeNumber }
-                elseif ($item.CustomerNumber) { $item.CustomerNumber }
-                elseif ($item.OwnerNumber) { $item.OwnerNumber }
-                else { $null }
-            )
-            CheckOutDate     = $(
-                if ($item.CheckOutDate) { $item.CheckOutDate }
-                elseif ($item.CheckoutDate) { $item.CheckoutDate }
-                elseif ($item.TransactionDate) { $item.TransactionDate }
-                else { $null }
-            )
-            DueDate          = $item.DueDate
-            Raw              = $item
+            AssetTag         = $Item.AssetTag
+            AssetDescription = $Item.AssetDescription
+            Quantity         = $Item.Quantity
+            SiteName         = $Item.SiteName
+            LocationCode     = $Item.LocationCode
+            AssigneeName     = $name
+            AssigneeNumber   = $number
+            CheckOutDate     = $Item.CheckOutDate
+            DueDate          = $Item.DueDate
+            Raw              = $Item
         }
     }
 }

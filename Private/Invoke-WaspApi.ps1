@@ -1,9 +1,4 @@
 function Invoke-WaspApi {
-    <#
-        Shared REST client for all public WASP endpoint wrappers.
-        Add new Public/*.ps1 cmdlets that call this helper rather than
-        invoking Invoke-RestMethod directly.
-    #>
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)]
@@ -12,69 +7,110 @@ function Invoke-WaspApi {
         [ValidateSet('GET', 'POST', 'PUT', 'PATCH', 'DELETE')]
         [string]$Method = 'POST',
 
+        [AllowNull()]
+        [AllowEmptyCollection()]
         [object]$Body,
 
-        [ValidateRange(1, 600)]
-        [int]$TimeoutSec = 60,
+        [switch]$ReadOnly,
+
+        [object]$Context,
+
+        [ValidateRange(0, 86400)]
+        [int]$TimeoutSec = 0,
+
+        [string]$OutFile,
+
+        [int[]]$NoMatchCode = @(),
+
+        [switch]$SkipEnvelopeError,
 
         [switch]$ThrowOnError
     )
 
-    $config = Read-WaspConfig
-    if (-not $config -or [string]::IsNullOrWhiteSpace($config.BaseUrl)) {
-        throw 'Configuration missing or BaseUrl is empty. Run Set-WaspConfig -BaseUrl https://yourtenant.waspassetcloud.com'
+    if (-not $Context) {
+        $Context = Get-WaspContext
+    }
+    if ($Context.BaseUri.Scheme -ne 'https') {
+        throw 'AssetCloud requests require HTTPS.'
+    }
+    $uri = New-WaspRequestUri -BaseUri $Context.BaseUri -Endpoint $Endpoint
+    if ($TimeoutSec -eq 0) { $TimeoutSec = $Context.TimeoutSec }
+
+    $json = $null
+    if ($PSBoundParameters.ContainsKey('Body') -and $null -ne $Body) {
+        $json = ConvertTo-WaspJson -InputObject $Body
     }
 
-    if ($config.BaseUrl -match 'waspassetcloud\.com/Help' -or $config.BaseUrl -match 'yourtenant') {
-        Write-Warning "BaseUrl looks like a docs/placeholder URL ('$($config.BaseUrl)'). Use your tenant root, e.g. https://contoso.waspassetcloud.com"
-    }
+    $operation = "$Method $Endpoint"
+    $mutation = -not $ReadOnly
+    $clock = [System.Diagnostics.Stopwatch]::StartNew()
+    $attempt = 0
+    $response = $null
+    $record = $null
 
-    $apiKey = Get-WaspApiKey
+    while ($true) {
+        $attempt++
+        $record = $null
+        $response = $null
+        Write-Verbose "$operation (attempt $attempt)"
+        try {
+            $response = Send-WaspHttpRequest -Uri $uri -Method $Method -ApiKey $Context.ApiKey -JsonBody $json -TimeoutSec $TimeoutSec -OutFile $OutFile
+        }
+        catch {
+            $record = Resolve-WaspApiError -Exception $_.Exception -Operation $operation -Mutation:$mutation -ApiKey $Context.ApiKey
+        }
+        if ($response -and ($response.StatusCode -lt 200 -or $response.StatusCode -ge 300)) {
+            $record = Resolve-WaspApiError -Response $response -Operation $operation -Mutation:$mutation -ApiKey $Context.ApiKey
+        }
+        if (-not $record) { break }
 
-    $base = $config.BaseUrl.TrimEnd('/')
-    $path = $Endpoint.TrimStart('/')
-    $uri = "$base/$path"
-
-    $version = '1.0.0'
-    if ($MyInvocation.MyCommand.Module -and $MyInvocation.MyCommand.Module.Version) {
-        $version = $MyInvocation.MyCommand.Module.Version.ToString()
-    }
-
-    $headers = @{
-        Authorization = "Bearer $apiKey"
-        'User-Agent'  = "$script:WaspModuleName/$version"
-    }
-
-    $irmParams = @{
-        Uri         = $uri
-        Method      = $Method
-        Headers     = $headers
-        TimeoutSec  = $TimeoutSec
-        ErrorAction = 'Stop'
-    }
-
-    if ($null -ne $Body) {
-        $irmParams['ContentType'] = 'application/json; charset=utf-8'
-        if ($Body -is [string]) {
-            $irmParams['Body'] = $Body
+        # A 429 was never processed, so writes can be repeated too.
+        $retryable = if ($response) {
+            $response.StatusCode -eq 429 -or ($ReadOnly -and $response.StatusCode -in @(408, 502, 503, 504))
         }
         else {
-            # Use -InputObject so single-element arrays stay JSON arrays (PS 5.1 pipeline unwraps them)
-            $irmParams['Body'] = ConvertTo-Json -InputObject $Body -Depth 10 -Compress
+            $ReadOnly -and $record.TargetObject.ErrorId -in @('WaspTimeout', 'WaspDnsFailure', 'WaspConnectionFailure', 'WaspConnectionInterrupted')
+        }
+        if (-not $retryable -or $attempt -gt $Context.MaximumRetryCount) { break }
+
+        $delay = Get-WaspRetryDelay -Attempt $attempt -BaseDelaySec $Context.RetryDelaySec -Header $(if ($response) { $response.Headers })
+        if ($delay -gt $script:WaspMaximumRetryDelaySec -or ($clock.Elapsed.TotalSeconds + $delay) -gt $script:WaspMaximumRequestDurationSec) {
+            Write-Verbose "Not retrying: the required wait of $([math]::Round($delay, 1)) seconds exceeds the limit."
+            break
+        }
+        Write-Verbose "Retrying in $([math]::Round($delay, 1)) seconds."
+        Wait-WaspDelay -Seconds $delay
+    }
+
+    if (-not $record) {
+        $result = if ($OutFile) {
+            Read-WaspFileResponse -Path $OutFile -Header $response.Headers
+        }
+        else {
+            ConvertFrom-WaspResponse -Response $response -Operation $operation -Mutation:$mutation
+        }
+        if ($result -is [System.Management.Automation.ErrorRecord]) {
+            $record = $result
+        }
+        else {
+            $failures = @(Get-WaspEnvelopeError -Envelope $result)
+            if ($failures.Count -eq 0 -or $SkipEnvelopeError) {
+                return $result
+            }
+            if (@($failures | Where-Object { $_.ResultCode -notin $NoMatchCode }).Count -eq 0) {
+                Write-Verbose "${operation}: no matching records."
+                return $result
+            }
+            $record = New-WaspResultError -Message $failures -Operation $operation -ApiKey $Context.ApiKey -CorrelationId (Get-WaspCorrelationId -Header $response.Headers)
+            if (-not $ThrowOnError) {
+                Write-Error -ErrorRecord $record
+                return $result
+            }
         }
     }
 
-    Write-Verbose "$Method $uri"
-    try {
-        $response = Invoke-RestMethod @irmParams
-
-        if ($response.HasError -eq $true) {
-            return Resolve-WaspApiError -ResponseObject $response -Throw:$ThrowOnError
-        }
-
-        return $response
+    if ($ThrowOnError) {
+        $PSCmdlet.ThrowTerminatingError($record)
     }
-    catch {
-        return Resolve-WaspApiError -Exception $_.Exception -Throw:$ThrowOnError
-    }
+    Write-Error -ErrorRecord $record
 }

@@ -1,8 +1,4 @@
 function Get-WaspDataPath {
-    <#
-        Returns the per-user data directory for config and credentials.
-        Never writes under the module install path (Program Files / Modules).
-    #>
     [CmdletBinding()]
     param(
         [switch]$Create
@@ -19,7 +15,7 @@ function Get-WaspDataPath {
     }
 
     if ($Create -and -not (Test-Path -LiteralPath $root)) {
-        New-Item -ItemType Directory -Path $root -Force | Out-Null
+        New-Item -ItemType Directory -Path $root -Force -WhatIf:$false -Confirm:$false | Out-Null
     }
 
     return $root

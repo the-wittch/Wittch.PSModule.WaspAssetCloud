@@ -1,72 +1,35 @@
 function Format-WaspAssetInfo {
+    [CmdletBinding()]
     param(
-        [Parameter(Mandatory)]
-        $Response
+        [Parameter(Mandatory, ValueFromPipeline)]
+        [object]$Item
     )
 
-    $dataList = Get-WaspResponseData -Response $Response
-    if (-not $dataList -or $dataList.Count -eq 0) {
-        return @()
-    }
-
-    foreach ($item in $dataList) {
-        # getAssetsByTags returns List<WaspResult<AssetInfo>> — unwrap successful rows
-        if ($null -ne $item.PSObject.Properties['HasError'] -and $null -ne $item.PSObject.Properties['Data']) {
-            if ($item.HasError -eq $true) {
-                [pscustomobject]@{
-                    Success  = $false
-                    Messages = $item.Messages
-                    Raw      = $item
-                }
-                continue
-            }
-            $item = $item.Data
-            if (-not $item) { continue }
-        }
-
+    process {
         $customFieldHash = @{}
-        if ($item.CustomFields) {
-            foreach ($cf in $item.CustomFields) {
-                $customFieldHash[$cf.DcfLabel] = $cf.DcfTextValue
+        foreach ($field in @($Item.CustomFields)) {
+            if ($null -ne $field -and $field.DcfLabel) {
+                $customFieldHash[[string]$field.DcfLabel] = $field.DcfTextValue
             }
         }
 
         [pscustomobject]@{
-            AssetTag         = $item.AssetTag
-            AssetDescription = $item.AssetDescription
-            SerialNumber     = $item.AssetSerialNumber
-            Manufacturer     = $item.ManufacturerName
-            Model            = $item.AssetModelName
-            AssetType        = $item.AssetTypeNumber
-            Condition        = $item.ConditionDescription
-            SiteName         = $item.SiteName
-            LocationCode     = $item.LocationCode
-            OwnerName        = $item.OwnerName
-            OwnerNumber      = $item.OwnerNumber
-            HasAttachment    = $item.HasAttachment
+            PSTypeName       = 'Wasp.Asset'
+            AssetTag         = $Item.AssetTag
+            AssetDescription = $Item.AssetDescription
+            SerialNumber     = $Item.AssetSerialNumber
+            Manufacturer     = $Item.ManufacturerName
+            Model            = $Item.AssetModelName
+            AssetType        = $Item.AssetTypeNumber
+            Condition        = $Item.ConditionDescription
+            SiteName         = $Item.SiteName
+            LocationCode     = $Item.LocationCode
+            OwnerName        = $Item.OwnerName
+            OwnerNumber      = $Item.OwnerNumber
+            HasAttachment    = $Item.HasAttachment
             AssetStatus      = $customFieldHash['Asset Status']
             CustomFields     = $customFieldHash
-            Raw              = $item
+            Raw              = $Item
         }
     }
-}
-
-function Get-WaspResponseData {
-    param($Response)
-
-    if ($null -eq $Response) {
-        return @()
-    }
-
-    if ($Response -is [System.Collections.IEnumerable] -and
-        -not ($Response -is [string]) -and
-        -not ($Response.PSObject.Properties.Name -contains 'Data')) {
-        return @($Response)
-    }
-
-    if ($null -eq $Response.Data) {
-        return @()
-    }
-
-    return @($Response.Data)
 }

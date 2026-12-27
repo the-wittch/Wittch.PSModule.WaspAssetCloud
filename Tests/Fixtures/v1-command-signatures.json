@@ -1,0 +1,496 @@
+{
+  "Find-WaspAssetType": {
+    "parameters": [
+      {
+        "name": "AssetClass",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "SearchPattern",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": true
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": false,
+    "positions": [
+      "SearchPattern",
+      "AssetClass"
+    ]
+  },
+  "Find-WaspSite": {
+    "parameters": [
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "SearchPattern",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": true
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": false,
+    "positions": [
+      "SearchPattern"
+    ]
+  },
+  "Get-WaspAssetByTag": {
+    "parameters": [
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Tag",
+        "type": "String[]",
+        "aliases": [
+          "AssetTag"
+        ],
+        "mandatory": true,
+        "pipeline": true
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": false,
+    "positions": [
+      "Tag"
+    ]
+  },
+  "Get-WaspAssetCheckoutStatus": {
+    "parameters": [
+      {
+        "name": "AssetTag",
+        "type": "String",
+        "aliases": [
+          "Tag"
+        ],
+        "mandatory": true,
+        "pipeline": true
+      },
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": false,
+    "positions": [
+      "AssetTag"
+    ]
+  },
+  "Get-WaspConfig": {
+    "parameters": [],
+    "shouldProcess": false,
+    "positions": []
+  },
+  "Get-WaspCustomerCheckoutStatus": {
+    "parameters": [
+      {
+        "name": "CustomerNumber",
+        "type": "String",
+        "aliases": [
+          "Number"
+        ],
+        "mandatory": true,
+        "pipeline": true
+      },
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": false,
+    "positions": [
+      "CustomerNumber"
+    ]
+  },
+  "Get-WaspEmployeeCheckoutStatus": {
+    "parameters": [
+      {
+        "name": "EmployeeNumber",
+        "type": "String",
+        "aliases": [
+          "Number"
+        ],
+        "mandatory": true,
+        "pipeline": true
+      },
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": false,
+    "positions": [
+      "EmployeeNumber"
+    ]
+  },
+  "Invoke-WaspAdvancedAssetInfoSearch": {
+    "parameters": [
+      {
+        "name": "Field",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Operator",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "PageNumber",
+        "type": "Int32",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "PageSize",
+        "type": "Int32",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "SearchPattern",
+        "type": "String",
+        "aliases": [
+          "AssetTag"
+        ],
+        "mandatory": true,
+        "pipeline": true
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": false,
+    "positions": [
+      "SearchPattern",
+      "Field",
+      "Operator",
+      "PageSize",
+      "PageNumber"
+    ]
+  },
+  "Invoke-WaspAssetCheckIn": {
+    "parameters": [
+      {
+        "name": "AssetTag",
+        "type": "String[]",
+        "aliases": [
+          "Tag"
+        ],
+        "mandatory": true,
+        "pipeline": true
+      },
+      {
+        "name": "ClientDeviceId",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Comment",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Location",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Quantity",
+        "type": "Decimal",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Site",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": true,
+    "positions": [
+      "AssetTag",
+      "Site",
+      "Location",
+      "Quantity",
+      "Comment",
+      "ClientDeviceId"
+    ]
+  },
+  "Invoke-WaspAssetCheckOut": {
+    "parameters": [
+      {
+        "name": "AssetTag",
+        "type": "String[]",
+        "aliases": [
+          "Tag"
+        ],
+        "mandatory": true,
+        "pipeline": true
+      },
+      {
+        "name": "AssigneeNumber",
+        "type": "String",
+        "aliases": [],
+        "mandatory": true,
+        "pipeline": false
+      },
+      {
+        "name": "AssigneeType",
+        "type": "String",
+        "aliases": [],
+        "mandatory": true,
+        "pipeline": false
+      },
+      {
+        "name": "ClientDeviceId",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Comment",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Location",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Quantity",
+        "type": "Decimal",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "Site",
+        "type": "String",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": true,
+    "positions": [
+      "AssetTag",
+      "AssigneeType",
+      "AssigneeNumber",
+      "Site",
+      "Location",
+      "Quantity",
+      "Comment",
+      "ClientDeviceId"
+    ]
+  },
+  "Invoke-WaspAssetInfoSearch": {
+    "parameters": [
+      {
+        "name": "Raw",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "SearchPattern",
+        "type": "String",
+        "aliases": [
+          "AssetTag"
+        ],
+        "mandatory": true,
+        "pipeline": true
+      },
+      {
+        "name": "ThrowOnError",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": false,
+    "positions": [
+      "SearchPattern"
+    ]
+  },
+  "Remove-WaspConfig": {
+    "parameters": [
+      {
+        "name": "All",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": false,
+        "pipeline": false
+      },
+      {
+        "name": "ApiKey",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": true,
+        "pipeline": false
+      },
+      {
+        "name": "BaseUrl",
+        "type": "SwitchParameter",
+        "aliases": [],
+        "mandatory": true,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": true,
+    "positions": []
+  },
+  "Set-WaspConfig": {
+    "parameters": [
+      {
+        "name": "ApiKey",
+        "type": "String",
+        "aliases": [],
+        "mandatory": true,
+        "pipeline": false
+      },
+      {
+        "name": "BaseUrl",
+        "type": "String",
+        "aliases": [],
+        "mandatory": true,
+        "pipeline": false
+      }
+    ],
+    "shouldProcess": true,
+    "positions": []
+  }
+}

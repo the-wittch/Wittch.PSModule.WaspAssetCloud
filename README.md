@@ -1,116 +1,72 @@
 # Wittch.PSModule.WaspAssetCloud
 
-PowerShell module for the [WASP AssetCloud](https://www.waspassetcloud.com/Help/Api) REST API.
+[![CI](https://github.com/the-wittch/Wittch.PSModule.WaspAssetCloud/actions/workflows/ci.yml/badge.svg)](https://github.com/the-wittch/Wittch.PSModule.WaspAssetCloud/actions/workflows/ci.yml)
+[![PowerShell 5.1 | 7+](https://img.shields.io/badge/PowerShell-5.1%20%7C%207%2B-blue)](#requirements)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
+PowerShell module for the [WASP AssetCloud](https://www.waspassetcloud.com/Help/Api) REST API. It has a command for each of the 137 operations in Wasp's API documentation; see [API coverage](docs/API-Coverage.md).
+
+This is a community project. It is not made or supported by Wasp Barcode Technologies. The tests use mocked responses, so try new scripts in a sandbox tenant first.
 
 ## Requirements
 
-- PowerShell 5.1 or PowerShell 7+
-- Your AssetCloud **tenant URL** and an **API token**
+- Windows PowerShell 5.1, or PowerShell 7 on Windows, Linux or macOS
+- Your tenant address, such as `https://contoso.waspassetcloud.com`
+- An API token from AssetCloud
 
 ## Install
 
-Clone or copy this repo into a PowerShell modules folder:
-
-| PowerShell | Path |
-|---|---|
-| Windows PowerShell 5.1 | `$HOME\Documents\WindowsPowerShell\Modules\Wittch.PSModule.WaspAssetCloud` |
-| PowerShell 7+ | `$HOME\Documents\PowerShell\Modules\Wittch.PSModule.WaspAssetCloud` |
-
-Or import directly from the repo:
-
 ```powershell
-Import-Module .\Wittch.PSModule.WaspAssetCloud.psd1 -Force
+git clone https://github.com/the-wittch/Wittch.PSModule.WaspAssetCloud
+Import-Module ./Wittch.PSModule.WaspAssetCloud/Wittch.PSModule.WaspAssetCloud.psd1
 ```
 
-## Configure
+To load it by name, clone into a folder listed in `$env:PSModulePath`.
 
-`BaseUrl` is your **tenant root**, not the docs site:
-
-- Correct: `https://contoso.waspassetcloud.com`
-- Wrong: `https://www.waspassetcloud.com/Help/Api`
+## Get started
 
 ```powershell
-# Save tenant URL + API key for the current user
-Set-WaspConfig -BaseUrl 'https://contoso.waspassetcloud.com' -ApiKey (Read-Host 'API key')
+Connect-WaspAssetCloud -BaseUrl 'https://contoso.waspassetcloud.com' -ApiKey (Read-Host 'API key' -AsSecureString)
+Test-WaspConnection
 
-# Or set them separately
-Set-WaspConfig -BaseUrl 'https://contoso.waspassetcloud.com'
-Set-WaspConfig -ApiKey 'your-token'
+Get-WaspAsset -First 20
+Find-WaspAsset -SearchPattern 'Dell'
+'LAPTOP-001', 'LAPTOP-002' | Get-WaspAssetByTag
 
-# Or use an environment variable (handy for CI / automation)
-$env:WASP_API_KEY = 'your-token'
+Disconnect-WaspAssetCloud
 ```
 
-Settings and keys are stored per user (not inside the module folder):
+`Connect-WaspAssetCloud` keeps the key in memory. To save it, use `Set-WaspConfig`; see [Authentication](docs/Authentication.md).
 
-- Windows: `%LOCALAPPDATA%\Wittch.PSModule.WaspAssetCloud\`
-- Linux/macOS: `~/.config/Wittch.PSModule.WaspAssetCloud\`
-
-```powershell
-Get-WaspConfig
-Remove-WaspConfig              # both settings + key (confirms first)
-Remove-WaspConfig -ApiKey      # key file only
-Remove-WaspConfig -BaseUrl     # settings.json only
-```
-
-## Usage
+## Examples
 
 ```powershell
-# Exact tag lookup (one or many)
-Get-WaspAssetByTag -Tag 'LAPTOP-001'
-'LAPTOP-001','LAPTOP-002' | Get-WaspAssetByTag
+# Export every asset
+Get-WaspAsset -All | Export-Csv ./assets.csv -NoTypeInformation
 
-# Fuzzy search (tag or description contains text)
-Invoke-WaspAssetInfoSearch -SearchPattern 'LAPTOP'
+# Filter and sort on the server
+Get-WaspAsset -Filter (New-WaspFilter SiteName eq 'Head Office') -SortBy AssetTag -All
 
-# Paged / filtered search
-Invoke-WaspAdvancedAssetInfoSearch -SearchPattern 'Dell' -Field AssetDescription -Operator Contains
+# Preview an import, then run it
+Import-Csv ./new-assets.csv | New-WaspAsset -WhatIf
+Import-Csv ./new-assets.csv | New-WaspAsset
 
-# Checkout status
-Get-WaspAssetCheckoutStatus -AssetTag 'LAPTOP-001'
-Get-WaspEmployeeCheckoutStatus -EmployeeNumber 'E12345'
-Get-WaspCustomerCheckoutStatus -CustomerNumber 'C100'
-
-# Reference data
-Find-WaspAssetType -SearchPattern 'Laptop' -AssetClass FixedAsset
-Find-WaspSite -SearchPattern 'Chicago'
-
-# Check-out / check-in (supports -WhatIf)
-Invoke-WaspAssetCheckOut -AssetTag 'LAPTOP-001' -AssigneeType Employee -AssigneeNumber 'E12345'
+# Check out and check in
+Invoke-WaspAssetCheckOut -AssetTag 'LAPTOP-001' -AssigneeType Employee -AssigneeNumber 'E-100'
 Invoke-WaspAssetCheckIn -AssetTag 'LAPTOP-001'
 ```
 
-### Cmdlets
+Commands that change data support `-WhatIf` and `-Confirm`. Commands that delete, dispose or reconcile ask first.
 
-| Cmdlet | Purpose |
-|---|---|
-| `Set-WaspConfig` | Save BaseUrl and/or API key |
-| `Get-WaspConfig` | Show current config (no secret values) |
-| `Remove-WaspConfig` | Delete saved settings and/or API key |
-| `Get-WaspAssetByTag` | Exact asset lookup by tag(s) |
-| `Invoke-WaspAssetInfoSearch` | Quick asset contains-search |
-| `Invoke-WaspAdvancedAssetInfoSearch` | Paged/filtered asset search |
-| `Get-WaspAssetCheckoutStatus` | Who has this asset checked out |
-| `Get-WaspEmployeeCheckoutStatus` | Assets checked out to an employee |
-| `Get-WaspCustomerCheckoutStatus` | Assets checked out to a customer |
-| `Find-WaspAssetType` | Search asset types |
-| `Find-WaspSite` | Search sites |
-| `Invoke-WaspAssetCheckOut` | Check out asset(s) |
-| `Invoke-WaspAssetCheckIn` | Check in asset(s) |
+## Documentation
 
-## Adding more WASP APIs
-
-1. Add a script under `Public/` that builds a request body and calls private `Invoke-WaspApi -Endpoint 'public-api/...'`.
-2. Add the function name to `FunctionsToExport` in `Wittch.PSModule.WaspAssetCloud.psd1`.
-3. Prefer approved verbs (`Get-`, `Find-`, `New-`, `Set-`, `Remove-`) when they fit.
-
-API catalog: [WASP AssetCloud API](https://www.waspassetcloud.com/Help/Api)
-
-## References
-
-- [WASP AssetCloud C# examples](https://dl.waspbarcode.com/kb/cloud/WaspCSAPI-20180803.zip)
-- [API FAQ](https://support.waspbarcode.com/kb/articles/assetcloud-inventorycloud-api-faq)
+- [Command reference](docs/Command-Reference.md) and [API coverage](docs/API-Coverage.md)
+- [Authentication](docs/Authentication.md) and [configuration](docs/Configuration.md)
+- [More examples](docs/Examples.md)
+- [Troubleshooting](docs/Troubleshooting.md)
+- [Upgrading from version 1](docs/Migration.md)
+- [Changelog](CHANGELOG.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md)
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
