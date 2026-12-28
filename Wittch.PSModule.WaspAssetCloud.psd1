@@ -128,6 +128,7 @@
 
     PrivateData          = @{
         PSData = @{
+            Prerelease   = 'beta1'
             Tags         = @('WaspAssetCloud', 'Wittch', 'API', 'Wasp', 'Assets', 'AssetManagement', 'REST', 'Windows', 'Linux', 'MacOS', 'PSEdition_Desktop', 'PSEdition_Core')
             ProjectUri   = 'https://github.com/the-wittch/Wittch.PSModule.WaspAssetCloud'
             LicenseUri   = 'https://github.com/the-wittch/Wittch.PSModule.WaspAssetCloud/blob/main/LICENSE'

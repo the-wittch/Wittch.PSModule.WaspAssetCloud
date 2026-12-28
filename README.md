@@ -16,12 +16,24 @@ This is a community project. It is not made or supported by Wasp Barcode Technol
 
 ## Install
 
+Version 2 is in beta and has not been tested against a live tenant. Install it from the PowerShell Gallery:
+
+```powershell
+# PowerShell 7.4 or later
+Install-PSResource Wittch.PSModule.WaspAssetCloud -Prerelease
+
+# Windows PowerShell 5.1 with PowerShellGet 1.6 or later
+Install-Module Wittch.PSModule.WaspAssetCloud -AllowPrerelease -Scope CurrentUser
+```
+
+Or load it from source:
+
 ```powershell
 git clone https://github.com/the-wittch/Wittch.PSModule.WaspAssetCloud
 Import-Module ./Wittch.PSModule.WaspAssetCloud/Wittch.PSModule.WaspAssetCloud.psd1
 ```
 
-To load it by name, clone into a folder listed in `$env:PSModulePath`.
+To load the clone by name, put it in a folder listed in `$env:PSModulePath`.
 
 ## Get started
 
